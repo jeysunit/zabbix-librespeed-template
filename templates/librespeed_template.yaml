@@ -1,0 +1,119 @@
+zabbix_export:
+  version: '7.2'
+  template_groups:
+    - uuid: a571c0d144b14fd4a87a9d9b2aa9fcd6
+      name: Templates/Applications
+  templates:
+    - uuid: 8b76056edc584befae04ef06eec23314
+      template: librespeed
+      name: librespeed
+      groups:
+        - name: Templates/Applications
+      items:
+        - uuid: f7990a25050b4c379dbbf67afbd0ce4e
+          name: download
+          type: TRAP
+          key: librespeed.download
+          value_type: FLOAT
+          units: Mbps
+          tags:
+            - tag: component
+              value: speedtest
+          triggers:
+            - uuid: 31923903dada4e07b5f30367c25e5488
+              expression: 'last(/librespeed/librespeed.download)<{$DOWNLOAD_MIN}'
+              name: 'Download speed is too low (<{$DOWNLOAD_MIN} Mbps)'
+              priority: WARNING
+            - uuid: 403801c9f0564e448df9182ced2a8555
+              expression: 'nodata(/librespeed/librespeed.download,2h)=1'
+              name: 'No speedtest data received for 1 hour'
+              priority: WARNING
+              description: 'No speedtest data received for 2 hours'
+        - uuid: a1d45f46e51a4d93953ba3acb54f7cb9
+          name: jitter
+          type: TRAP
+          key: librespeed.jitter
+          units: ms
+          preprocessing:
+            - type: MULTIPLIER
+              parameters:
+                - '1000'
+          tags:
+            - tag: component
+              value: speedtest
+          triggers:
+            - uuid: 417b3082929e4c53956bff6f9039a240
+              expression: 'last(/librespeed/librespeed.jitter)>{$JITTER_MAX}'
+              name: 'Jitter is too high (>{$JITTER_MAX}s)'
+              priority: INFO
+        - uuid: e923615651de4e0188f482739c205081
+          name: ping
+          type: TRAP
+          key: librespeed.ping
+          units: ms
+          preprocessing:
+            - type: MULTIPLIER
+              parameters:
+                - '1000'
+          tags:
+            - tag: component
+              value: speedtest
+          triggers:
+            - uuid: fb868b9070224a60b0449b573e2aabad
+              expression: 'last(/librespeed/librespeed.ping)>{$PING_MAX}'
+              name: 'Ping is too high (>{$PING_MAX}s)'
+              priority: INFO
+        - uuid: d05cc5e09d944c72a969594d610eb4e3
+          name: upload
+          type: TRAP
+          key: librespeed.upload
+          value_type: FLOAT
+          units: Mbps
+          tags:
+            - tag: component
+              value: speedtest
+          triggers:
+            - uuid: d986545c78cb4cec8f8ae840dbe4fbca
+              expression: 'last(/librespeed/librespeed.upload)<{$UPLOAD_MIN}'
+              name: 'Upload speed is too low (<{$UPLOAD_MIN} Mbps)'
+              priority: WARNING
+      macros:
+        - macro: '{$DOWNLOAD_MIN}'
+          value: '300'
+        - macro: '{$JITTER_MAX}'
+          value: '0.050'
+        - macro: '{$PING_MAX}'
+          value: '0.050'
+        - macro: '{$UPLOAD_MIN}'
+          value: '300'
+  graphs:
+    - uuid: b3300d3b4ffd4e6ca9e092f620a07a62
+      name: 'LibreSpeed WAN speed'
+      ymin_type_1: FIXED
+      graph_items:
+        - color: 1A7C11
+          calc_fnc: ALL
+          item:
+            host: librespeed
+            key: librespeed.download
+        - sortorder: '1'
+          color: '274482'
+          calc_fnc: ALL
+          item:
+            host: librespeed
+            key: librespeed.upload
+    - uuid: 996f0bf05f944c5c8803ea62eb00526b
+      name: 'Ping & Jitter'
+      ymin_type_1: FIXED
+      graph_items:
+        - color: 1A7C11
+          calc_fnc: ALL
+          item:
+            host: librespeed
+            key: librespeed.ping
+        - sortorder: '1'
+          color: '274482'
+          calc_fnc: ALL
+          item:
+            host: librespeed
+            key: librespeed.jitter

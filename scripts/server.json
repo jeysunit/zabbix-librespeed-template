@@ -1,0 +1,11 @@
+[
+  {
+    "id": 1,
+    "name": "CHANGE_THIS_SERVER_NAME",
+    "server": "http://CHANGE_THIS_SERVER_ADDRESS/speedtest/backend/",
+    "dlURL": "garbage.php",
+    "ulURL": "empty.php",
+    "pingURL": "empty.php",
+    "getIpURL": "getIP_util.php"
+  }
+]
