@@ -1,0 +1,23 @@
+# Windows
+Thumbs.db
+Desktop.ini
+
+# Logs
+*.log
+
+# Temp files
+*.tmp
+*.temp
+*.bak
+
+# PowerShell temporary files
+*.ps1.tmp
+
+# Zabbix temporary export/import files
+*.xml
+
+# LibreSpeed result temp
+speedtest-zbx.txt
+
+# VSCode (optional)
+.vscode/
