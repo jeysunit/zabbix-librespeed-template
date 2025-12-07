@@ -8,6 +8,8 @@ LibreSpeed の計測結果（Download / Upload / Ping / Jitter）を
 
 イントラネットにある各拠点とデータセンター間の HTTP 通信速度を監視する用途を想定しています。
 
+計測の集中により計測サーバー側の負荷が高まると正しい結果が得られない可能性が考えられたため、計測タイミングを分散させるためにタスクスケジューラでランダム遅延1時間を設定しています。
+
 ---
 
 ## 🚀 主な機能
@@ -113,6 +115,9 @@ C:\Program Files\Zabbix Agent 2\scripts\LibreSpeed\server.json
 |------|------|
 | `CHANGE_THIS_SERVER_NAME` | 好きなサーバー名 |
 | `CHANGE_THIS_SERVER_ADDRESS` | LibreSpeed ホストの IP or FQDN |
+
+⚠ getIpURL：``getIP.php``はphp 8.1以上が必要なため、この例では``getIP_util.php``を使用しています。
+
 
 ---
 
